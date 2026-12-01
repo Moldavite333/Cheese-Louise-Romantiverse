@@ -72,6 +72,33 @@
       }
     },
     {
+      "id": "return-to-santa",
+      "movie": "Return to Santa",
+      "listen": "https://www.buzzsprout.com/2561358/episodes/20197920-return-to-santa",
+      "audio": null,
+      "bingo": "https://bingo.cheeselouisepod.com/?play=return-to-santa",
+      "drink": {
+        "name": "The Gingerbread Wish",
+        "ingredients": [
+          "1½ oz brandy",
+          "½ oz dry curaçao",
+          "½ oz homemade gingerbread syrup",
+          "¼ oz lemon juice",
+          "2–3 oz club soda",
+          "Ice"
+        ],
+        "prep": {
+          "title": "Prepare the Gingerbread Syrup",
+          "text": "Combine ½ cup water, ½ cup brown sugar, 1 tbsp molasses, ½ tsp ground ginger, ½ tsp ground cinnamon, ⅛ tsp ground cloves, a pinch of nutmeg and a tiny pinch of salt in a saucepan. Warm, stirring until the sugar dissolves, and simmer for 2 minutes. Remove from the heat and steep for 10 minutes. Stir in ½ tsp vanilla, strain and cool before using."
+        },
+        "steps": [
+          "Add the brandy, dry curaçao, gingerbread syrup and lemon juice to an ice-filled shaker.",
+          "Shake and strain into a glass over fresh ice.",
+          "Top with 2–3 oz club soda and stir gently."
+        ]
+      }
+    },
+    {
       "id": "hot-frosty",
       "movie": "Hot Frosty",
       "listen": null,
