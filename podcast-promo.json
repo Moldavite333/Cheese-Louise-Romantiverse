@@ -101,13 +101,25 @@
     {
       "id": "hot-frosty",
       "movie": "Hot Frosty",
-      "listen": null,
+      "listen": "https://www.buzzsprout.com/2561358/episodes/20222008-hot-frosty",
       "audio": null,
-      "bingo": null,
-      "upcoming": true,
-      "drinkPreview": {
-        "name": "Cocktail details coming soon",
-        "description": "A new Cheesy Concoction is in development and will be revealed with the episode."
+      "bingo": "https://bingo.cheeselouisepod.com/?play=hot-frosty",
+      "drink": {
+        "name": "Streaking Snowman Cider",
+        "ingredients": [
+          "2 oz mulling-spice vodka",
+          "6–8 oz hot apple cider",
+          "½ tbsp caramel dip"
+        ],
+        "prep": {
+          "title": "Prepare the Mulling-Spice Vodka",
+          "text": "Use 3 tsp mulling spices per cup of vodka. Let the spices infuse to taste, then strain before using."
+        },
+        "steps": [
+          "Add the caramel dip to a heatproof mug.",
+          "Pour in the hot apple cider and stir until the caramel dissolves.",
+          "Stir in the mulling-spice vodka and serve warm."
+        ]
       }
     }
   ]
