@@ -121,6 +121,19 @@
           "Stir in the mulling-spice vodka and serve warm."
         ]
       }
+    },
+    {
+      "id": "christmas-at-the-catnip-cafe",
+      "movie": "Christmas at the Catnip Café",
+      "listen": null,
+      "audio": null,
+      "bingo": null,
+      "upcoming": true,
+      "teaser": "Nick and Jenny watch Christmas at the Catnip Café for the next Cheese Louise episode.",
+      "drinkPreview": {
+        "name": "Cocktail name coming soon",
+        "description": "We’ll announce the next Cheesy Concoction and share the recipe with the episode."
+      }
     }
   ]
 }
