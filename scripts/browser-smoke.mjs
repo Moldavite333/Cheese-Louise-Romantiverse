@@ -24,10 +24,13 @@ try{
  {title:'Horror Catalog',release_year:2026,season:'Horror'},
  {title:'Demo Catalog',release_year:2026,season:'Fall',is_demo:true}
 ]}}));await page.goto(origin);await page.locator('[data-published-posters] strong').first().waitFor();
+ const {episodes} = await (await fetch(origin + '/podcast-promo.json')).json();
+ const upcoming = episodes.find(episode => episode.upcoming === true && !episode.listen);
+ assert.ok(upcoming, 'An upcoming movie must be configured');
  await page.locator('#next-week').waitFor({state:'visible'});
- assert.equal(await page.locator('#next-week-movie').textContent(),'Hot Frosty','Next-week preview must show the upcoming recorded movie');
- assert.equal(await page.locator('#next-week-drink').textContent(),'Cocktail details coming soon','Next-week preview must show when a cocktail is still in development');
- assert.equal(new URL(await page.locator('#next-week-bingo').getAttribute('href')).searchParams.get('search'),'Hot Frosty','Upcoming Bingo link must search the correct movie');
+ assert.equal(await page.locator('#next-week-movie').textContent(),upcoming.movie,'Next-week preview must show the upcoming recorded movie');
+ assert.equal(await page.locator('#next-week-drink').textContent(),upcoming.drinkPreview.name,'Next-week preview must show when a cocktail is still in development');
+ assert.equal(new URL(await page.locator('#next-week-bingo').getAttribute('href')).searchParams.get('search'),upcoming.movie,'Upcoming Bingo link must search the correct movie');
  assert.ok(!(await page.locator('#next-week').innerText()).includes('A Cherry Pie Christmas'),'Unapproved movies must not be featured');
 
 await page.locator('.suggestion details summary').click();
@@ -138,7 +141,7 @@ assert.equal(new URL(page.url()).searchParams.has('search'),false,'Clearing sear
 const tile=page.locator('.homepage-tile[href="https://bingo.cheeselouisepod.com/"]');
 assert.equal(await page.locator('.homepage-tile').count(),5,'All five visitor routes must be equally accessible');
 await page.waitForFunction(()=>[...document.querySelectorAll('.route-art')].every(im=>im.complete&&im.naturalWidth>0));
-for(const target of ['#episodes','#community','#music','#cocktails']){const link=page.locator('.homepage-tile[href="'+target+'"]');await link.click();assert.equal(new URL(page.url()).hash,target);assert.equal(await page.locator(target).isVisible(),true)}
+for(const target of ['#episodes','#community','#cocktails']){const link=page.locator('.homepage-tile[href="'+target+'"]');await link.click();assert.equal(new URL(page.url()).hash,target);assert.equal(await page.locator(target).isVisible(),true)}
 assert.ok(await tile.evaluate(el=>el.scrollWidth<=el.clientWidth),'Bingo label must fit inside its tile');
 const href=await page.locator('[data-published-posters] a').first().getAttribute('href');assert.ok(href.startsWith('https://bingo.cheeselouisepod.com/#invite='));const payload=JSON.parse(Buffer.from(new URL(href).hash.slice(8),'base64url'));assert.equal(payload.movie.title,'HQ Test Movie');assert.equal(payload.v,3);assert.ok(!JSON.stringify(payload).includes('PRIVATE NOTES'));
 await page.locator('[data-season="Christmas"]').click();
@@ -171,6 +174,8 @@ assert.equal(await page.locator('[data-published-posters] strong').count(),3,'Cl
 assert.equal(await page.locator('[data-published-movie-search]').evaluate(el=>el===document.activeElement),true,'Keyboard focus returns to movie search');
 await page.getByRole('link',{name:'Get the recipe',exact:true}).click();assert.ok(await page.locator('#mule-tide').getAttribute('open')!==null);
 if(width<=760){const menu=page.locator('[data-menu-button]');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await page.locator('#movie-title').click();assert.equal(await menu.getAttribute('aria-expanded'),'false','Outside tap closes mobile menu');await menu.click();await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false','Escape closes mobile menu');await menu.click();await page.locator('#main-nav a[href="#movies"]').click();assert.equal(await menu.getAttribute('aria-expanded'),'false','Movie navigation closes the mobile menu');assert.equal(new URL(page.url()).hash,'#movies','Mobile navigation reaches the movie search section')}
+await page.locator('.homepage-tile[href="grit-whimsy.html"]').click();
+assert.equal(new URL(page.url()).pathname, '/grit-whimsy.html');
 assert.equal(await page.locator('audio source').count(),7);
 const audio=page.locator('audio').first();
 const originalSource=await audio.locator('source').getAttribute('src');
@@ -179,4 +184,4 @@ await page.getByRole('link',{name:'open the audio directly',exact:true}).waitFor
 await audio.evaluate((el,src)=>{el.querySelector('source').src=src;el.load()},originalSource);
 await page.waitForFunction(()=>{const player=document.querySelector('audio');return Number.isFinite(player.duration)&&player.duration>0&&player.readyState>=2});
 assert.equal(await page.getByRole('link',{name:'open the audio directly',exact:true}).count(),0,'Successful reload clears the stale audio error');
-assert.deepEqual(errors,[]);await page.getByRole('link',{name:'Cheese Louise home',exact:true}).click();await page.screenshot({path:'artifacts/homepage-'+width+'.png',fullPage:true});for(const guide of ['hallmark-movie-bingo.html','romance-movie-podcast.html','romance-movie-tropes.html','404.html']){await page.goto(origin+'/'+guide);assert.equal(await page.locator('h1').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Guide must fit '+width+'px: '+guide);assert.ok(await page.getByRole('link',{name:'Cheese Louise',exact:true}).isVisible());if(guide!=='404.html'){assert.equal(await page.locator('[aria-current="page"]').count(),1);assert.ok(await page.getByRole('link',{name:'Play Romantiverse Bingo',exact:true}).isVisible())}else{await page.getByRole('link',{name:'Back to Cheese Louise',exact:true}).click();assert.ok(await page.locator('#features').isVisible())}}assert.deepEqual(errors,[]);await page.close();console.log('Responsive controls, catalog filtering, missing artwork, and private data boundaries pass at '+width+'px')}}finally{await browser.close();await new Promise(r=>server.close(r))}
+assert.deepEqual(errors,[]);await page.getByRole('link',{name:'Cheese Louise',exact:true}).click();await page.screenshot({path:'artifacts/homepage-'+width+'.png',fullPage:true});for(const guide of ['hallmark-movie-bingo.html','romance-movie-podcast.html','romance-movie-tropes.html','404.html']){await page.goto(origin+'/'+guide);assert.equal(await page.locator('h1').count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Guide must fit '+width+'px: '+guide);assert.ok(await page.getByRole('link',{name:'Cheese Louise',exact:true}).isVisible());if(guide!=='404.html'){assert.equal(await page.locator('[aria-current="page"]').count(),1);assert.ok(await page.getByRole('link',{name:'Play Romantiverse Bingo',exact:true}).isVisible())}else{await page.getByRole('link',{name:'Back to Cheese Louise',exact:true}).click();assert.ok(await page.locator('#features').isVisible())}}assert.deepEqual(errors,[]);await page.close();console.log('Responsive controls, catalog filtering, missing artwork, and private data boundaries pass at '+width+'px')}}finally{await browser.close();await new Promise(r=>server.close(r))}
