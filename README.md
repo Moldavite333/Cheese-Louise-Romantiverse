@@ -19,3 +19,7 @@ Upload and schedule the episode in Buzzsprout. Once it is public, edit its entry
 - Keep entries in release order. The first episode stays first, and the last published episode is featured on the homepage. Leave `listen` null until the episode should appear.
 
 The draft Birder directions should be checked against the on air recipe before enabling episode one. Keep private material out of this public repository.
+
+## Band page
+
+Add each published song to the song list in `grit-whimsy.html` as a `track` article with a `data-release` date in YYYY-MM-DD format. The page promotes the newest dated song to Latest Song and keeps earlier releases in the catalog. For the no-JavaScript default, place the newest track in `latest-song` and move the previous one into the catalog.

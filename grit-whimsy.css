@@ -1,0 +1,14 @@
+body { margin: 0; background: #f5ead5; color: #24251c; font-family: system-ui, sans-serif; }
+.band-page { width: min(100% - 2rem, 68rem); margin: 0 auto; padding-bottom: 4rem; }
+.band-page nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1rem 0; }
+.band-page a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.band-hero { padding: clamp(2rem, 7vw, 5rem); border-radius: 1rem; background: #193f35; color: #fff2d6; }
+.band-hero h1 { margin: .2em 0; font: 700 clamp(3rem, 10vw, 7rem)/.95 Georgia, serif; color: inherit; }
+.band-hero h1 span { display: block; margin-top: .35em; font-size: .42em; }
+.band-hero p { max-width: 42rem; }
+.band-credit { font-weight: 700; }
+.band-section { margin-top: 2rem; }
+.band-section h2 { margin-bottom: .75rem; }
+.band-page .track { border: 1px solid #aa9471; background: #fffaed; }
+.band-page .featured { background: #f2d49c; }
+.band-page .track-grid { margin-top: 0; }
