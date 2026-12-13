@@ -55,6 +55,19 @@
 
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
 
+  // Metricool public website analytics, subject to the same opt-outs.
+  if (host === 'website' && !document.querySelector('script[src="https://tracker.metricool.com/resources/be.js"]')) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://tracker.metricool.com/resources/be.js';
+    script.addEventListener('load', () => {
+      if (typeof window.beTracker?.t === 'function') {
+        window.beTracker.t({hash:'e43d27bb74f281431cf6383334382ed8'});
+      }
+    }, {once:true});
+    document.head.appendChild(script);
+  }
+
   function cookie(name) {
     return document.cookie.split('; ').find(row => row.startsWith(name + '='))?.slice(name.length + 1);
   }
