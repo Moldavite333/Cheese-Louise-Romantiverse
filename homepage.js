@@ -22,7 +22,7 @@ function watchAudio(player) {
   player.addEventListener('loadeddata',()=>{notice.hidden=true;notice.replaceChildren()});
 }
 document.querySelectorAll('audio').forEach(watchAudio);
-fetch('podcast-promo.json?v=hot-frosty-1',{signal:AbortSignal.timeout(8000),cache:'no-store'})
+fetch('podcast-promo.json?v=catnip-nine-lives-1',{signal:AbortSignal.timeout(8000),cache:'no-store'})
 .then(r=>{if(!r.ok)throw Error();return r.json()})
 .then(p=>{
   const primary=document.getElementById('listen-first');
@@ -82,8 +82,19 @@ function renderNextWeek(episodes) {
   // This finds the right movie without fabricating a saved/generated card.
   const bingoSearch = new URL('https://bingo.cheeselouisepod.com/');
   bingoSearch.searchParams.set('search', movie);
-  document.getElementById('next-week-bingo').href =
-    safeHttps(upcoming.bingo) || bingoSearch.href;
+  const bingoButton = document.getElementById('next-week-bingo');
+  bingoButton.href = safeHttps(upcoming.bingo) || bingoSearch.href;
+  if (upcoming.publicExtras === true && safeHttps(upcoming.bingo)) {
+    bingoButton.textContent = 'Play ' + movie + ' Bingo';
+    const copy = bingoButton.parentElement.querySelector('p');
+    if (copy) copy.textContent = 'Get your movie-specific Bingo card and play along.';
+  }
+  const recipeId = 'recipe-' + upcoming.id;
+  const recipeAnchor = document.getElementById(recipeId);
+  if (recipeAnchor && !document.getElementById('next-week-recipe')) {
+    const recipeLink = appendEpisodeLink(document.getElementById('next-week-drink-copy').parentElement, 'Get the Recipe', '#' + recipeId);
+    recipeLink.id = 'next-week-recipe';
+  }
 
   const footnote = document.getElementById('next-week-date');
   if (/^\d{4}-\d{2}-\d{2}$/.test(upcoming.releaseDate || '')) {
@@ -132,7 +143,11 @@ function renderEpisodes(episodes) {
         typeof episode.movie !== 'string' || !episode.movie.trim()) continue;
 
     const listen = safeHttps(episode.listen);
-    if (!listen || document.getElementById('episode-' + episode.id)) continue;
+    if (!listen) {
+      if (episode.publicExtras === true) renderEpisodeRecipe(recipeList, episode, null);
+      continue;
+    }
+    if (document.getElementById('episode-' + episode.id)) continue;
 
     const card = document.createElement('article');
     card.className = 'track';
@@ -161,27 +176,8 @@ function renderEpisodes(episodes) {
     appendEpisodeLink(actions, 'Play Bingo', bingo);
 
     const drink = episode.drink;
-    let recipeUrl;
-    if (drink?.name && Array.isArray(drink.ingredients) && drink.ingredients.length &&
-        Array.isArray(drink.steps) && drink.steps.length) {
-      const recipe = document.createElement('article');
-      recipe.className = 'track';
-      recipe.id = 'recipe-' + episode.id;
-      recipeUrl = '#' + recipe.id;
-      appendEpisodeText(recipe, 'h3', drink.name);
-      appendEpisodeText(recipe, 'p', 'From ' + episode.movie + ' · Makes 1 cocktail');
-      appendEpisodeText(recipe, 'h4', 'Ingredients');
-      appendRecipeList(recipe, 'ul', drink.ingredients);
-      if (drink.prep) {
-        appendEpisodeText(recipe, 'h4', drink.prep.title);
-        appendEpisodeText(recipe, 'p', drink.prep.text);
-      }
-      appendEpisodeText(recipe, 'h4', 'Directions');
-      appendRecipeList(recipe, 'ol', drink.steps);
-      appendEpisodeLink(recipe, 'Go to the Episode', '#' + card.id);
-      recipeList.append(recipe);
-      appendEpisodeLink(actions, 'Make ' + drink.name, recipeUrl);
-    }
+    const recipeUrl = renderEpisodeRecipe(recipeList, episode, card.id);
+    if (recipeUrl) appendEpisodeLink(actions, 'Make ' + drink.name, recipeUrl);
 
     card.append(actions);
     episodeList.append(card);
@@ -204,6 +200,32 @@ function renderEpisodes(episodes) {
     if (target && (episodeList.contains(target) || recipeList.contains(target))) target.scrollIntoView();
   }
   return featured;
+}
+
+function renderEpisodeRecipe(recipeList, episode, episodeCardId) {
+  const drink = episode.drink;
+  if (!drink?.name || !Array.isArray(drink.ingredients) || !drink.ingredients.length ||
+      !Array.isArray(drink.steps) || !drink.steps.length) return null;
+  const id = 'recipe-' + episode.id;
+  if (document.getElementById(id)) return '#' + id;
+  const recipe = document.createElement('article');
+  recipe.className = 'track';
+  recipe.id = id;
+  appendEpisodeText(recipe, 'h3', drink.name);
+  appendEpisodeText(recipe, 'p', 'From ' + episode.movie + ' · Makes 1 cocktail');
+  appendEpisodeText(recipe, 'h4', 'Ingredients');
+  appendRecipeList(recipe, 'ul', drink.ingredients);
+  if (drink.prep) {
+    appendEpisodeText(recipe, 'h4', drink.prep.title);
+    appendEpisodeText(recipe, 'p', drink.prep.text);
+  }
+  appendEpisodeText(recipe, 'h4', 'Directions');
+  appendRecipeList(recipe, 'ol', drink.steps);
+  if (episodeCardId) appendEpisodeLink(recipe, 'Go to the Episode', '#' + episodeCardId);
+  const bingo = safeHttps(episode.bingo);
+  if (episode.publicExtras === true && bingo) appendEpisodeLink(recipe, 'Play ' + episode.movie + ' Bingo', bingo);
+  recipeList.append(recipe);
+  return '#' + id;
 }
 
 function appendEpisodeText(parent, tag, value) {
