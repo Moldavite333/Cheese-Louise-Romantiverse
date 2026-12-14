@@ -127,12 +127,58 @@
       "movie": "Christmas at the Catnip Café",
       "listen": null,
       "audio": null,
-      "bingo": null,
+      "bingo": "https://bingo.cheeselouisepod.com/?play=christmas-at-the-catnip-cafe",
       "upcoming": true,
       "teaser": "Nick and Jenny watch Christmas at the Catnip Café for the next Cheese Louise episode.",
       "drinkPreview": {
         "name": "Brandy Cinnamon Press",
         "description": "A brandy-cognac press with cinnamon syrup, orange bitters, a Luxardo cherry, 7UP, and club soda."
+      },
+      "publicExtras": true,
+      "drink": {
+        "name": "Brandy Cinnamon Press",
+        "ingredients": [
+          "1½ oz brandy or cognac",
+          "¼ oz brown sugar cinnamon syrup",
+          "2 dashes orange bitters",
+          "1 Luxardo cherry",
+          "7UP and club soda, in equal parts, to top",
+          "Ice"
+        ],
+        "prep": {
+          "title": "Homemade Brown Sugar Cinnamon Syrup",
+          "text": "For a small batch, combine ½ cup brown sugar, ½ cup water and 3 cinnamon sticks broken in half. Gently simmer for 5 minutes, cover and steep for 30 minutes, then strain, cool and refrigerate."
+        },
+        "steps": [
+          "Fill a glass with ice and add the brandy or cognac, cinnamon syrup and orange bitters.",
+          "Top with equal parts 7UP and club soda. Stir gently.",
+          "Garnish with the Luxardo cherry."
+        ]
+      }
+    },
+    {
+      "id": "the-nine-lives-of-christmas",
+      "movie": "The Nine Lives of Christmas",
+      "listen": null,
+      "audio": null,
+      "bingo": "https://bingo.cheeselouisepod.com/?play=the-nine-lives-of-christmas",
+      "publicExtras": true,
+      "drink": {
+        "name": "The Ninth Life",
+        "ingredients": [
+          "¾ oz dark rum",
+          "½ oz dry curaçao",
+          "¼ oz Angostura aromatic bitters",
+          "2 oz pear juice",
+          "½ oz orange juice",
+          "1 Luxardo cherry, for garnish",
+          "Ice"
+        ],
+        "steps": [
+          "Add the dark rum, dry curaçao, Angostura bitters, pear juice and orange juice to a shaker filled with ice.",
+          "Shake for 15 seconds.",
+          "Strain into a chilled coupe and garnish with one Luxardo cherry."
+        ]
       }
     }
   ]
