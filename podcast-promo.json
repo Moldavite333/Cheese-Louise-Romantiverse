@@ -128,7 +128,7 @@
       "listen": null,
       "audio": null,
       "bingo": "https://bingo.cheeselouisepod.com/?play=christmas-at-the-catnip-cafe",
-      "upcoming": true,
+      "upcoming": false,
       "teaser": "Nick and Jenny watch Christmas at the Catnip Café for the next Cheese Louise episode.",
       "drinkPreview": {
         "name": "Brandy Cinnamon Press",
@@ -178,6 +178,44 @@
           "Add the dark rum, dry curaçao, Angostura bitters, pear juice and orange juice to a shaker filled with ice.",
           "Shake for 15 seconds.",
           "Strain into a chilled coupe and garnish with one Luxardo cherry."
+        ]
+      }
+    },
+    {
+      "id": "a-christmas-movie-christmas",
+      "movie": "A Christmas Movie Christmas",
+      "listen": null,
+      "audio": null,
+      "bingo": "https://bingo.cheeselouisepod.com/?play=a-christmas-movie-christmas&year=2019",
+      "upcoming": true,
+      "releaseDate": "2026-12-18",
+      "teaser": "Nick and Jenny wake up in the Romantiverse for a bonus Friday episode featuring A Christmas Movie Christmas.",
+      "drinkPreview": {
+        "name": "A Christmas Cocoa Christmas",
+        "description": "A cozy hazelnut, almond and dark rum hot cocoa made with oat milk and topped with a homemade Spiked Marshmallow Cloud."
+      },
+      "publicExtras": true,
+      "drink": {
+        "name": "A Christmas Cocoa Christmas",
+        "ingredients": [
+          "¾ oz Frangelico",
+          "½ oz amaretto",
+          "½ oz dark rum",
+          "6 oz oat milk",
+          "1 tbsp unsweetened cocoa powder",
+          "¼ tsp vanilla paste",
+          "Pinch of sea salt",
+          "Spiked Marshmallow Cloud, to top"
+        ],
+        "prep": {
+          "title": "Spiked Marshmallow Cloud (makes 3–4 servings)",
+          "text": "Whip ½ cup cold heavy cream to soft peaks. In a separate bowl, mix ¼ cup marshmallow fluff with 1 tbsp dark rum, ¼ tsp vanilla paste and a pinch of salt. Gently fold the whipped cream into the marshmallow mixture."
+        },
+        "steps": [
+          "Whisk the cocoa powder into a little of the oat milk until smooth. Add the remaining oat milk, vanilla paste and sea salt.",
+          "Heat gently in a saucepan, whisking until hot and smooth. Do not boil.",
+          "Remove from the heat and stir in the Frangelico, amaretto and dark rum.",
+          "Pour into a heatproof mug and top with a generous spoonful of Spiked Marshmallow Cloud."
         ]
       }
     }
