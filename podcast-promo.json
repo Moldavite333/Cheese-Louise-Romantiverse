@@ -184,10 +184,10 @@
     {
       "id": "a-christmas-movie-christmas",
       "movie": "A Christmas Movie Christmas",
-      "listen": null,
+      "listen": "https://www.buzzsprout.com/2561358/episodes/20288556-christmas-movie-christmas",
       "audio": null,
       "bingo": "https://bingo.cheeselouisepod.com/?play=a-christmas-movie-christmas&year=2019",
-      "upcoming": true,
+      "upcoming": false,
       "releaseDate": "2026-12-18",
       "teaser": "Nick and Jenny wake up in the Romantiverse for a bonus Friday episode featuring A Christmas Movie Christmas.",
       "drinkPreview": {
