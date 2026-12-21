@@ -51,6 +51,7 @@
    const u=new URL(value);
    if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
    if(u.hostname==='image.tmdb.org'&&/^\/t\/p\/(?:w\d+|original)\/[A-Za-z0-9_.-]+$/.test(u.pathname))return u.href;
+   if(u.hostname==='cropper.watch.aetnd.com'&&/^\/cdn\.watch\.aetnd\.com\/sites\/5\/20\d{2}\/(?:0[1-9]|1[0-2])\/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(u.pathname)&&!u.hash&&(!u.search||(/^\?w=\d{3,4}$/.test(u.search)&&Number(u.searchParams.get('w'))>=100&&Number(u.searchParams.get('w'))<=3000)))return u.href;
    if(u.hostname==='upload.wikimedia.org'&&u.pathname.startsWith('/wikipedia/commons/'))return u.href;
   }catch{}
   return null;
@@ -119,7 +120,7 @@
    if(!Number.isInteger(m.release_year)||m.release_year<1900||m.release_year>2100)continue;
    const movie={title:m.title.trim().slice(0,250),release_year:m.release_year,
     season:['Christmas','Fall'].includes(m.season)?m.season:'Unspecified',
-    poster_url:null,poster_locked:false,is_hq:false,catalog_only:true};
+    poster_url:m.network==='Lifetime'&&m.poster_source==='catalog_public'&&/^https:\/\/www\.mylifetime\.com\/movies\/[a-z0-9-]+$/.test(String(m.poster_source_url))?approvedPoster(m.poster_url):null,poster_locked:false,is_hq:false,catalog_only:true};
    const key=movieKey(movie);
    const verified=m.verification_status==='metadata_verified';
    const network=verified&&approvedNetworks.has(m.network)?m.network:'';
@@ -129,6 +130,7 @@
    if(existing){
     // Enrich a cached or HQ-published movie without changing its poster,
     // locked-artwork precedence, title, season, or published visibility.
+    if(!existing.poster_url&&movie.poster_url)existing.poster_url=movie.poster_url;
     if(network)existing.network=network;
     if(studio)existing.studio=studio;
     if(listing)existing.listing=listing;
