@@ -38,6 +38,16 @@ assert.equal(new Set(publicTropes).size,publicTropes.length,'Public field guide 
 for(const title of ['Snow angels','A romantic gesture','Apple-picking date','Meddling Santas'])assert.ok(publicTropes.includes(title),'Missing live Bingo trope: '+title);
 for(const title of ['A jump scare','A creepy doll','CHEESE LOUISE POD'])assert.ok(!publicTropes.includes(title),'Horror or free-space artwork must not appear in public trope guide');
 const bandPage = readFileSync('grit-whimsy.html', 'utf8');
-assert.equal((bandPage.match(/<audio /g) || []).length, 7);
+const audioPlayers=[...bandPage.matchAll(/<audio\b[^>]*>[\s\S]*?<\/audio>/g)].map(m=>m[0]);
+assert.ok(audioPlayers.length>=7,'The song catalog must retain its established audio library');
+const trackSources=audioPlayers.map(player=>{
+  assert.match(player,/\baria-label="[^"]+"/,'Each song player needs an accessible label');
+  const source=player.match(/<source\b[^>]*\bsrc="([^"]+)"/);
+  assert.ok(source,'Each song player must declare its source');
+  assert.ok(existsSync(resolve(source[1])),'Missing song audio '+source[1]);
+  return source[1];
+});
+assert.equal(new Set(trackSources).size,trackSources.length,'The catalog must not duplicate song audio');
+assert.match(bandPage,/<div id="latest-song">\s*<article\b[^>]*class="track featured"[^>]*>[\s\S]*?<audio\b/,'The featured track must have a playable audio source');
 for(const m of css.matchAll(/url\("([^"]+)"\)/g))assert.ok(existsSync(m[1]),'Missing CSS artwork '+m[1]);
 console.log('Navigation, local assets, branded links, public data boundaries, and audio sources verified.');
