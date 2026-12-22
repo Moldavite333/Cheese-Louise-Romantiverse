@@ -34,7 +34,7 @@
    const invite_id=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
    const year=Number.isInteger(movie.release_year)&&movie.release_year>=1900&&movie.release_year<=2100?{release_year:movie.release_year}:{};
    const payload={v:3,invite_id,movie:{title,season,...year},
-    ...(season==='Unspecified'?{cardTheme:'Christmas'}:{}),
+    ...(season==='Unspecified'?{cardTheme:/\bchristmas\b/i.test(title)?'Christmas':'Romance'}:{}),
     free:true,mode:'classic',difficulty:'balanced',ratio:50};
    const data=new TextEncoder().encode(JSON.stringify(payload));
    let binary='';for(const byte of data)binary+=String.fromCharCode(byte);
