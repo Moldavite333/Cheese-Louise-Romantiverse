@@ -219,6 +219,42 @@
           "Pour into a heatproof mug and top with a generous spoonful of Spiked Marshmallow Cloud."
         ]
       }
+    },
+    {
+      "id": "a-very-nutty-christmas",
+      "movie": "A Very Nutty Christmas",
+      "listen": "https://www.buzzsprout.com/2561358/episodes/20323670-a-very-nutty-christmas",
+      "audio": null,
+      "bingo": "https://bingo.cheeselouisepod.com/?play=a-very-nutty-christmas&year=2018",
+      "upcoming": false,
+      "releaseDate": "2026-12-25",
+      "description": "Nick and Jenny celebrate Christmas with A Very Nutty Christmas, the Very Nutty Old Fashioned, Who’s the Hunk?, Ho Ho Horse Shit, and an original Christmas carol from Grit Whimsy and the Post-Podcast Players.",
+      "publicExtras": true,
+      "drink": {
+        "name": "A Very Nutty Old Fashioned",
+        "ingredients": [
+          "1¼ oz brandy",
+          "¼ oz Frangelico",
+          "¼ oz homemade brown sugar allspice syrup",
+          "2 dashes Angostura bitters",
+          "1 dash orange bitters",
+          "1 orange slice",
+          "1 Luxardo cherry",
+          "2 oz club soda",
+          "Ice",
+          "Orange peel, to garnish"
+        ],
+        "prep": {
+          "title": "Homemade Brown Sugar Allspice Syrup",
+          "text": "Combine 1 cup packed brown sugar and 1 cup water over medium-low heat. Stir until the sugar dissolves. Whisk in 2 tsp ground allspice and ⅛ tsp sea salt. Gently simmer for 5 minutes. Remove from the heat, cover and steep for 15 minutes. Strain through a damp coffee filter or fine cloth and cool before bottling. Refrigerate in a clean, sealed container for up to two weeks."
+        },
+        "steps": [
+          "In a rocks glass, gently muddle the orange slice, cherry, allspice syrup and bitters.",
+          "Add brandy and Frangelico, then fill the glass with ice.",
+          "Top with club soda and stir gently.",
+          "Garnish with an expressed orange peel."
+        ]
+      }
     }
   ]
 }
